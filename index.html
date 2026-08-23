@@ -3,152 +3,284 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Is this lawyer legit? A free scam check</title>
-<meta name="description" content="A free, private checklist to help you tell a real, licensed lawyer from a notario or scam before you pay. Verifies licensure first. Not legal advice." />
-<meta property="og:title" content="Is this lawyer legit? A free scam check" />
-<meta property="og:description" content="Check a lawyer or immigration consultant against the same signals fraud investigators use, before you pay or sign anything." />
+<title>Before You Pay a Lawyer — a fraud check</title>
+<meta name="description" content="A quiet, private way to tell a licensed attorney from a notario or con, before you hand over money or documents. Verifies licensure first. Not legal advice." />
+<meta property="og:title" content="Before You Pay a Lawyer" />
+<meta property="og:description" content="Tell a real, licensed attorney from a notario or scam, before you pay or sign. Runs entirely in your browser." />
 <meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #0f1720;
-    --panel: #16212e;
-    --panel-2: #1c2a3a;
-    --ink: #e8eef5;
-    --muted: #9fb0c3;
-    --line: #26374a;
-    --accent: #6ea8fe;
-    --ok: #35c46b;
-    --ok-bg: #103021;
-    --warn: #e8b339;
-    --warn-bg: #33280a;
-    --bad: #ff6b6b;
-    --bad-bg: #37151a;
-    --radius: 14px;
+    --paper: #f3eee3;
+    --paper-2: #ece4d4;
+    --ink: #22201b;
+    --ink-soft: #5f5749;
+    --rule: #d6cbb4;
+    --rule-strong: #b9ac90;
+    --accent: #7c2d2d;
+    --clear: #3f5f39;
+    --caution: #8a591a;
+    --alarm: #8f2f2a;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Newsreader", Georgia, serif;
   }
-  @media (prefers-color-scheme: light) {
+  @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #f4f7fb; --panel: #ffffff; --panel-2: #f0f4f9; --ink: #12202f;
-      --muted: #556579; --line: #dce4ee; --accent: #1f6feb;
-      --ok: #12833f; --ok-bg: #e6f6ec; --warn: #9a6b00; --warn-bg: #fbf1d6;
-      --bad: #c0362c; --bad-bg: #fbe7e5;
+      --paper: #17150f;
+      --paper-2: #1f1c15;
+      --ink: #ece3d1;
+      --ink-soft: #a89d87;
+      --rule: #37322710;
+      --rule: #363023;
+      --rule-strong: #4a4130;
+      --accent: #cd7c66;
+      --clear: #9cb884;
+      --caution: #d3a35c;
+      --alarm: #dd8478;
     }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.55; font-size: 17px;
+    margin: 0;
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 19px;
+    line-height: 1.6;
+    font-optical-sizing: auto;
   }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 24px 18px 80px; }
-  header h1 { font-size: 1.55rem; line-height: 1.2; margin: 8px 0 6px; letter-spacing: -0.01em; }
-  header p.sub { color: var(--muted); margin: 0 0 4px; }
-  .badge { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 18px; margin: 18px 0; }
-  .panel h2 { font-size: 1.05rem; margin: 0 0 4px; display: flex; align-items: baseline; gap: 8px; }
-  .step { font-size: 0.75rem; color: var(--accent); font-weight: 700; }
-  .panel p.note { color: var(--muted); font-size: 0.92rem; margin: 6px 0 14px; }
-  label.fld { display: block; font-size: 0.8rem; color: var(--muted); margin: 10px 0 4px; }
-  input, select {
-    width: 100%; padding: 11px 12px; font-size: 1rem; color: var(--ink);
-    background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; }
-  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; }
-  .row > * { flex: 1 1 140px; }
-  a.btn, button.btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    background: var(--accent); color: #06101f; font-weight: 700; text-decoration: none;
-    padding: 12px 16px; border-radius: 10px; border: none; font-size: 0.98rem; cursor: pointer;
-    margin-top: 14px; width: 100%; }
-  a.btn.secondary, button.btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-  .checks { list-style: none; padding: 0; margin: 6px 0 0; }
-  .checks li { border-top: 1px solid var(--line); }
+  .wrap { max-width: 660px; margin: 0 auto; padding: 40px 26px 96px; }
+
+  /* Masthead */
+  .kicker {
+    font-family: var(--body);
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 18px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(2.4rem, 8vw, 3.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin: 0 0 18px;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .deck {
+    font-size: 1.16rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0 0 6px;
+  }
+  .rule-major { height: 2px; background: var(--ink); border: 0; margin: 34px 0 0; opacity: 0.85; }
+
+  /* Sections as articles */
+  section { padding: 30px 0; border-bottom: 1px solid var(--rule); }
+  .sechead { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+  .numeral {
+    font-family: var(--display);
+    font-size: 1.5rem; font-weight: 500; font-style: italic;
+    color: var(--accent); line-height: 1; flex: 0 0 auto;
+    min-width: 1.4em;
+  }
+  .sechead h2 {
+    font-family: var(--body);
+    text-transform: uppercase; letter-spacing: 0.16em;
+    font-size: 0.82rem; font-weight: 600; color: var(--ink);
+    margin: 0; padding-top: 2px;
+  }
+  .note { color: var(--ink-soft); font-size: 1.02rem; margin: 0 0 20px; }
+
+  /* Fields */
+  .row { display: flex; gap: 22px; flex-wrap: wrap; }
+  .row > * { flex: 1 1 200px; }
+  label.fld {
+    display: block; font-family: var(--body); font-size: 0.74rem;
+    text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-soft); margin-bottom: 7px;
+  }
+  input[type=text], select {
+    width: 100%; padding: 8px 2px; font-size: 1.05rem; font-family: var(--body);
+    color: var(--ink); background: transparent;
+    border: 0; border-bottom: 1.5px solid var(--rule-strong); border-radius: 0;
+    transition: border-color 0.2s;
+  }
+  select { padding-left: 0; }
+  input[type=text]::placeholder { color: var(--ink-soft); opacity: 0.6; font-style: italic; }
+  input[type=text]:focus, select:focus { outline: none; border-color: var(--accent); }
+
+  a.btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--body); font-size: 0.96rem; font-weight: 600; letter-spacing: 0.01em;
+    text-decoration: none; color: var(--paper); background: var(--ink);
+    padding: 12px 22px; margin-top: 26px; border: 0;
+    transition: background 0.2s, transform 0.1s;
+  }
+  a.btn:hover { background: var(--accent); }
+  a.btn:active { transform: translateY(1px); }
+  a.btn .arw { transition: transform 0.2s; }
+  a.btn:hover .arw { transform: translateX(3px); }
+
+  .aside {
+    margin-top: 20px; padding-left: 16px; border-left: 2px solid var(--rule-strong);
+    font-size: 0.96rem; color: var(--ink-soft); font-style: italic;
+  }
+  .aside b { font-style: normal; color: var(--ink); font-weight: 600; }
+
+  /* Checklist */
+  .checks { list-style: none; padding: 0; margin: 4px 0 0; }
+  .checks li { border-top: 1px solid var(--rule); }
   .checks li:first-child { border-top: none; }
-  .check {
-    display: flex; gap: 12px; align-items: flex-start; padding: 13px 2px; cursor: pointer; }
-  .check input { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 1px; accent-color: var(--bad); }
-  .check .txt { flex: 1; }
-  .check .txt b { display: block; font-weight: 600; }
-  .check .txt small { color: var(--muted); }
-  .tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
-    padding: 2px 7px; border-radius: 6px; white-space: nowrap; margin-left: 6px; }
-  .tag.hard { color: var(--bad); background: var(--bad-bg); }
-  .tag.soft { color: var(--warn); background: var(--warn-bg); }
-  #verdict { position: sticky; bottom: 0; margin-top: 22px; }
-  .vcard { border-radius: var(--radius); padding: 16px 18px; border: 1px solid var(--line);
-    background: var(--panel); }
-  .vcard.ok { border-color: var(--ok); background: var(--ok-bg); }
-  .vcard.warn { border-color: var(--warn); background: var(--warn-bg); }
-  .vcard.bad { border-color: var(--bad); background: var(--bad-bg); }
-  .vcard h3 { margin: 0 0 4px; font-size: 1.12rem; }
-  .vcard p { margin: 4px 0 0; font-size: 0.95rem; }
-  .reslist { list-style: none; padding: 0; margin: 6px 0 0; }
-  .reslist li { padding: 9px 0; border-top: 1px solid var(--line); }
+  .check { display: flex; gap: 16px; align-items: flex-start; padding: 16px 2px; cursor: pointer; }
+  .check input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .box {
+    flex: 0 0 auto; width: 22px; height: 22px; margin-top: 3px;
+    border: 1.5px solid var(--rule-strong); background: transparent;
+    display: grid; place-items: center; transition: all 0.15s;
+  }
+  .box::after {
+    content: "✓"; font-family: var(--body); font-size: 15px; line-height: 1;
+    color: var(--paper); opacity: 0; transform: scale(0.5); transition: all 0.15s;
+  }
+  .check input:checked + .box { background: var(--accent); border-color: var(--accent); }
+  .check input:checked + .box::after { opacity: 1; transform: scale(1); }
+  .check input:focus-visible + .box { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ctext { flex: 1; }
+  .ctext .lead { font-family: var(--display); font-size: 1.1rem; font-weight: 500; line-height: 1.3; }
+  .ctext .kind {
+    font-family: var(--body); font-size: 0.66rem; text-transform: uppercase;
+    letter-spacing: 0.16em; font-weight: 600; margin-left: 2px; vertical-align: 1px;
+  }
+  .kind.hard { color: var(--alarm); }
+  .kind.soft { color: var(--caution); }
+  .ctext .why { display: block; color: var(--ink-soft); font-size: 0.96rem; margin-top: 3px; }
+
+  /* Verdict */
+  #verdict { margin-top: 30px; }
+  .assess-label {
+    font-family: var(--body); text-transform: uppercase; letter-spacing: 0.28em;
+    font-size: 0.7rem; color: var(--ink-soft); font-weight: 600; margin: 0 0 8px;
+  }
+  .verdict-line {
+    display: flex; gap: 16px; align-items: baseline;
+    padding-left: 18px; border-left: 3px solid var(--ink);
+  }
+  .verdict-line.clear { border-color: var(--clear); }
+  .verdict-line.caution { border-color: var(--caution); }
+  .verdict-line.alarm { border-color: var(--alarm); }
+  .vtitle { font-family: var(--display); font-size: 1.5rem; font-weight: 500; line-height: 1.1; margin: 0; }
+  .verdict-line.clear .vtitle { color: var(--clear); }
+  .verdict-line.caution .vtitle { color: var(--caution); }
+  .verdict-line.alarm .vtitle { color: var(--alarm); }
+  .vbody { color: var(--ink-soft); font-size: 1.02rem; margin: 12px 0 0; padding-left: 18px; }
+
+  /* Resources */
+  .reslist { list-style: none; padding: 0; margin: 4px 0 0; }
+  .reslist li { padding: 13px 0; border-top: 1px solid var(--rule); display: block; }
   .reslist li:first-child { border-top: none; }
-  .reslist a { color: var(--accent); text-decoration: none; font-weight: 600; }
-  .reslist small { display: block; color: var(--muted); font-size: 0.84rem; }
-  footer { color: var(--muted); font-size: 0.82rem; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 16px; }
-  .disclaimer { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
-    padding: 10px 12px; font-size: 0.84rem; color: var(--muted); margin-top: 14px; }
+  .reslist a {
+    font-family: var(--display); font-size: 1.12rem; font-weight: 500;
+    color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent);
+    padding-bottom: 1px; transition: color 0.15s;
+  }
+  .reslist a:hover { color: var(--accent); }
+  .reslist .desc { display: block; color: var(--ink-soft); font-size: 0.94rem; margin-top: 4px; }
+
+  footer { margin-top: 34px; color: var(--ink-soft); font-size: 0.88rem; font-style: italic; }
+  footer b { font-style: normal; color: var(--ink); font-weight: 600; }
+  footer .colophon { font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.66rem; margin-top: 18px; color: var(--rule-strong); }
+
+  /* Entrance */
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .anim { opacity: 0; animation: rise 0.7s cubic-bezier(0.2, 0.6, 0.2, 1) forwards; }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.16s; }
+  .d3 { animation-delay: 0.27s; } .d4 { animation-delay: 0.38s; }
+  @media (prefers-reduced-motion: reduce) { .anim { animation: none; opacity: 1; } a.btn, .box, .box::after { transition: none; } }
+
+  /* Analyze-for-me */
+  .analyze { margin-top: 34px; padding-top: 26px; border-top: 1px dashed var(--rule-strong); }
+  .analyze-h { font-family: var(--display); font-size: 1.35rem; font-weight: 500; margin: 0 0 6px; }
+  textarea { width: 100%; padding: 12px; font-family: var(--body); font-size: 1.02rem; color: var(--ink);
+    background: var(--paper-2); border: 1px solid var(--rule-strong); border-radius: 0; resize: vertical; }
+  textarea:focus { outline: none; border-color: var(--accent); }
+  textarea::placeholder { color: var(--ink-soft); opacity: 0.6; font-style: italic; }
+  .ts-box { margin-top: 14px; }
+  button.btn { cursor: pointer; font-family: var(--body); }
+  button.btn[disabled] { opacity: 0.55; cursor: default; }
+  .ai-flags { list-style: none; padding: 0; margin: 12px 0 0; }
+  .ai-flags li { padding: 6px 0 6px 16px; border-left: 2px solid var(--rule-strong);
+    color: var(--ink-soft); font-size: 0.98rem; margin-bottom: 6px; }
+  .ai-note { color: var(--ink-soft); font-size: 0.95rem; font-style: italic; margin-top: 14px; padding-left: 18px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <span class="badge">Free &middot; Private &middot; Runs in your browser</span>
-    <h1>Is this lawyer legit?</h1>
-    <p class="sub">A quick check to tell a real, licensed attorney from a notario or scam, before you pay or sign anything.</p>
+    <p class="kicker anim d1">Before you pay a lawyer</p>
+    <h1 class="anim d1">Is this lawyer real,<br /><em>or a con?</em></h1>
+    <p class="deck anim d2">A quiet way to tell a licensed attorney from a notario or scam, before you hand over money or documents. Nothing you type ever leaves your browser.</p>
+    <hr class="rule-major anim d2" />
   </header>
 
-  <section class="panel">
-    <h2><span class="step">STEP 1</span> Verify the license first</h2>
-    <p class="note">A legitimate lawyer is one you can look up by name and bar number. This is the single most important check. Get the individual attorney's full name and the state they practice in, then confirm the record matches.</p>
+  <section class="anim d3">
+    <div class="sechead"><span class="numeral">I</span><h2>Verify the license first</h2></div>
+    <p class="note">A real lawyer is one you can look up by name and bar number. This one check settles most cases. Get the individual attorney's name and the state they practice in, then confirm the record matches the person contacting you.</p>
     <div class="row">
       <div>
         <label class="fld" for="aname">Attorney's full name</label>
         <input id="aname" type="text" placeholder="e.g. Jane A. Smith" autocomplete="off" />
       </div>
       <div>
-        <label class="fld" for="astate">State they practice in</label>
-        <select id="astate">
-          <option value="">Select a state…</option>
-        </select>
+        <label class="fld" for="astate">State of practice</label>
+        <select id="astate"><option value="">Choose a state…</option></select>
       </div>
     </div>
-    <a class="btn" id="barbtn" href="https://www.americanbar.org/groups/legal_services/flh-home/flh-bar-directories-and-lawyer-finders/" target="_blank" rel="noopener">Open the official bar directory &rarr;</a>
-    <div class="disclaimer">On the bar site, search the name and confirm: the license is <b>active / in good standing</b>, and the <b>name on the record matches</b> the person contacting you. If a bar number they gave you belongs to a <b>different person</b>, that is impersonation. Stop there.</div>
+    <a class="btn" id="barbtn" href="https://www.americanbar.org/groups/legal_services/flh-home/flh-bar-directories-and-lawyer-finders/" target="_blank" rel="noopener">Open the official bar directory <span class="arw">&rarr;</span></a>
+    <p class="aside">On the bar site, confirm the license is <b>active and in good standing</b>, and that the <b>name on record matches</b> the person emailing you. If a bar number they gave belongs to <b>someone else</b>, that is impersonation. Stop there.</p>
   </section>
 
-  <section class="panel">
-    <h2><span class="step">STEP 2</span> Check for red flags</h2>
-    <p class="note">Tick anything that is true of the lawyer or firm contacting you. Red tags are dealbreakers on their own.</p>
+  <section class="anim d4">
+    <div class="sechead"><span class="numeral">II</span><h2>Weigh the warning signs</h2></div>
+    <p class="note">Mark anything true of the lawyer or firm contacting you. The dealbreakers are disqualifying on their own.</p>
     <ul class="checks" id="checks"></ul>
+    <div id="verdict"></div>
+
+    <div class="analyze">
+      <h3 class="analyze-h">Rather not do it by hand?</h3>
+      <p class="note">Paste the lawyer's email, or type their name and state, and the checker will look them up and give a verdict. Unlike the checklist above, this one is sent to a server to do the research.</p>
+      <textarea id="analyze-text" rows="5" placeholder="Paste the message, or type: Jane A. Smith, California"></textarea>
+      <div id="ts-box" class="ts-box"></div>
+      <button class="btn" id="analyze-btn" type="button">Analyze this for me <span class="arw">&rarr;</span></button>
+      <div id="analyze-out"></div>
+    </div>
   </section>
 
-  <div id="verdict"></div>
-
-  <section class="panel">
-    <h2><span class="step">STEP 3</span> Verify and report with these</h2>
+  <section>
+    <div class="sechead"><span class="numeral">III</span><h2>Verify and report</h2></div>
     <ul class="reslist">
-      <li><a href="https://www.americanbar.org/groups/legal_services/flh-home/flh-bar-directories-and-lawyer-finders/" target="_blank" rel="noopener">Official state bar directories (ABA)</a><small>The authoritative license lookup for every state. Start here.</small></li>
-      <li><a href="https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/find-legal-services" target="_blank" rel="noopener">USCIS: Find Legal Services</a><small>Who may legally represent you in immigration, and how to avoid notario fraud.</small></li>
-      <li><a href="https://www.justice.gov/eoir/recognition-and-accreditation-program" target="_blank" rel="noopener">DOJ EOIR: Recognized orgs &amp; accredited reps</a><small>The only non-attorneys allowed to represent you in immigration.</small></li>
-      <li><a href="https://www.ailalawyer.com/" target="_blank" rel="noopener">AILA member directory</a><small>Supporting signal for immigration attorneys. Not proof of licensure on its own.</small></li>
-      <li><a href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener">Report fraud to the FTC</a><small>Plus your state attorney general and the state bar if someone is impersonating a lawyer.</small></li>
+      <li><a href="https://www.americanbar.org/groups/legal_services/flh-home/flh-bar-directories-and-lawyer-finders/" target="_blank" rel="noopener">Official state bar directories</a><span class="desc">The authoritative license lookup for every state. Start here.</span></li>
+      <li><a href="https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/find-legal-services" target="_blank" rel="noopener">USCIS — Find Legal Services</a><span class="desc">Who may legally represent you in immigration, and how notario fraud works.</span></li>
+      <li><a href="https://www.justice.gov/eoir/recognition-and-accreditation-program" target="_blank" rel="noopener">DOJ EOIR — Accredited representatives</a><span class="desc">The only non-attorneys permitted to represent you in immigration.</span></li>
+      <li><a href="https://www.ailalawyer.com/" target="_blank" rel="noopener">AILA member directory</a><span class="desc">A supporting signal for immigration attorneys, not proof of licensure.</span></li>
+      <li><a href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener">Report fraud to the FTC</a><span class="desc">Plus your state attorney general and the state bar if someone impersonates a lawyer.</span></li>
     </ul>
   </section>
 
   <footer>
-    <p><b>This is a safety screen, not legal advice.</b> It does not create an attorney-client relationship and is not a substitute for consulting a licensed attorney. Always confirm licensure yourself in the official state bar directory before hiring anyone. Nothing you type here is sent anywhere; the check runs entirely in your browser.</p>
+    <p><b>This is a safety screen, not legal advice.</b> It creates no attorney-client relationship and is no substitute for a licensed attorney. Always confirm licensure yourself in the official state bar directory before hiring anyone. Nothing you enter here is stored or sent; the check runs entirely in your browser.</p>
+    <p class="colophon">Free &amp; open source · No account · No tracking</p>
   </footer>
 </div>
 
 <script>
-  // US states + DC. Each links to the official bar directory; a few have confirmed direct lookups.
   var STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
-  // Direct, confirmed deep links. Others fall back to the ABA aggregator (always current).
   var DIRECT = {
     "California": "https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch",
     "New York": "https://iapps.courts.state.ny.us/attorneyservices/search",
@@ -163,21 +295,26 @@
     var o = document.createElement("option"); o.value = s; o.textContent = s; sel.appendChild(o);
   });
   var barbtn = document.getElementById("barbtn");
+  var arw = '→';
   sel.addEventListener("change", function () {
     var s = sel.value;
-    if (DIRECT[s]) { barbtn.href = DIRECT[s]; barbtn.textContent = "Open the " + s + " bar lookup →"; }
-    else { barbtn.href = ABA; barbtn.textContent = s ? "Find the " + s + " bar directory →" : "Open the official bar directory →"; }
+    barbtn.replaceChildren();
+    var span = document.createElement("span"); span.className = "arw"; span.textContent = arw;
+    var label;
+    if (DIRECT[s]) { barbtn.href = DIRECT[s]; label = "Open the " + s + " bar lookup "; }
+    else { barbtn.href = ABA; label = s ? "Find the " + s + " bar directory " : "Open the official bar directory "; }
+    barbtn.appendChild(document.createTextNode(label));
+    barbtn.appendChild(span);
   });
 
-  // Checks. hard = dealbreaker on its own. soft = accumulates toward caution.
   var CHECKS = [
-    { id: "guarantee", hard: true, t: "Promises a guaranteed outcome", d: "“Guaranteed” green card, visa, or win, or “money back if denied.” No real lawyer can guarantee a government decision." },
-    { id: "notario", hard: true, t: "Calls themselves a “notario” or “consultant” giving legal advice", d: "Only a licensed attorney or a DOJ-accredited rep may represent you in immigration. “Notario” or “consultant” is not a law license." },
-    { id: "mismatch", hard: true, t: "Won’t give a name / bar number, or it names someone else", d: "If the bar number belongs to a different person, that is impersonation. No name at all means you cannot verify anything." },
-    { id: "irrev", hard: true, t: "Wants full payment upfront by Zelle, Venmo, cash, gift card, or crypto", d: "These are irreversible with no recourse. Real firms take traceable payment and often stage fees." },
-    { id: "nocontract", hard: false, t: "No written engagement or retainer letter", d: "“No contract, you have my word” removes your only paper trail." },
-    { id: "pressure", hard: false, t: "Manufactured urgency or pressure", d: "“Spots are limited this month.” Immigration filings have no spots. Pressure exists to stop you checking." },
-    { id: "footprint", hard: false, t: "No real address, reviews, or a look-alike website", d: "A keyword-stuffed, hyphenated domain impersonating officialdom, or no footprint despite claiming “thousands of cases.”" }
+    { hard: true, t: "Promises a guaranteed outcome", d: "A “guaranteed” green card, visa, or win, or “money back if denied.” No lawyer can guarantee a government decision." },
+    { hard: true, t: "Is a “notario” or “consultant” giving legal advice", d: "Only a licensed attorney or a DOJ-accredited representative may represent you in immigration. Neither title is a law license." },
+    { hard: true, t: "Won’t give a name and bar number, or it names someone else", d: "A bar number belonging to a different person is impersonation. No name at all means nothing can be verified." },
+    { hard: true, t: "Wants full payment upfront by Zelle, Venmo, cash, gift card, or crypto", d: "Irreversible rails with no recourse. Real firms take traceable payment and often stage fees." },
+    { hard: false, t: "Offers no written engagement or retainer letter", d: "“No contract, you have my word” removes your only paper trail." },
+    { hard: false, t: "Manufactures urgency", d: "“Spots are limited this month.” Immigration filings have no spots; pressure exists to stop you checking." },
+    { hard: false, t: "Has no real address, no reviews, or a look-alike website", d: "A keyword-stuffed, hyphenated domain, or no footprint at all despite claiming thousands of cases." }
   ];
 
   var list = document.getElementById("checks");
@@ -185,22 +322,22 @@
     var li = document.createElement("li");
     var lab = document.createElement("label"); lab.className = "check";
 
-    var box = document.createElement("input");
-    box.type = "checkbox";
-    box.setAttribute("data-hard", c.hard ? "true" : "false");
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.setAttribute("data-hard", c.hard ? "true" : "false");
+    var box = document.createElement("span"); box.className = "box"; box.setAttribute("aria-hidden", "true");
 
-    var txt = document.createElement("span"); txt.className = "txt";
-    var b = document.createElement("b");
-    b.appendChild(document.createTextNode(c.t + " "));
-    var tag = document.createElement("span");
-    tag.className = "tag " + (c.hard ? "hard" : "soft");
-    tag.textContent = c.hard ? "dealbreaker" : "warning";
-    b.appendChild(tag);
-    var small = document.createElement("small");
-    small.textContent = c.d;
-    txt.appendChild(b); txt.appendChild(small);
+    var ctext = document.createElement("span"); ctext.className = "ctext";
+    var lead = document.createElement("span"); lead.className = "lead";
+    lead.appendChild(document.createTextNode(c.t + " "));
+    var kind = document.createElement("span");
+    kind.className = "kind " + (c.hard ? "hard" : "soft");
+    kind.textContent = c.hard ? "dealbreaker" : "warning";
+    lead.appendChild(kind);
+    var why = document.createElement("span"); why.className = "why"; why.textContent = c.d;
+    ctext.appendChild(lead); ctext.appendChild(why);
 
-    lab.appendChild(box); lab.appendChild(txt);
+    lab.appendChild(input); lab.appendChild(box); lab.appendChild(ctext);
     li.appendChild(lab); list.appendChild(li);
   });
 
@@ -209,32 +346,94 @@
 
   function render() {
     var hard = 0, soft = 0;
-    boxes.forEach(function (b) {
-      if (b.checked) { (b.getAttribute("data-hard") === "true") ? hard++ : soft++; }
-    });
+    boxes.forEach(function (b) { if (b.checked) { (b.getAttribute("data-hard") === "true") ? hard++ : soft++; } });
     var cls, title, msg;
     if (hard > 0) {
-      cls = "bad";
-      title = "⛔ Likely a scam or unauthorized practice";
-      msg = "You flagged " + hard + " dealbreaker" + (hard > 1 ? "s" : "") + ". Do not pay and do not send documents or personal information. If you already sent money by Zelle, cash app, or crypto, contact your bank now and treat it as likely unrecoverable. Report it using the links below.";
+      cls = "alarm";
+      title = "Likely a scam.";
+      msg = "You marked " + hard + " dealbreaker" + (hard > 1 ? "s" : "") + ". Do not pay, and do not send documents or personal information. If money already went out by Zelle, cash app, or crypto, call your bank now and treat it as likely unrecoverable, then report it below.";
     } else if (soft > 0) {
-      cls = "warn";
-      title = "⚠️ Caution: verify before you pay";
-      msg = "No outright dealbreakers, but " + soft + " warning sign" + (soft > 1 ? "s" : "") + ". Confirm the license in Step 1, get a written engagement letter and fee schedule, and consider a second opinion before paying anything.";
+      cls = "caution";
+      title = "Proceed with caution.";
+      msg = "No outright dealbreakers, but " + soft + " warning sign" + (soft > 1 ? "s" : "") + ". Confirm the license in step one, insist on a written engagement letter and fee schedule, and consider a second opinion before paying.";
     } else {
-      cls = "ok";
-      title = "✅ No red flags ticked";
-      msg = "Nothing alarming here, but this only counts if you completed Step 1: confirm the attorney is actively licensed and the bar record matches their name. Then get everything in writing before you pay.";
+      cls = "clear";
+      title = "Nothing alarming here.";
+      msg = "No red flags marked. This only holds if you completed step one and confirmed the attorney is actively licensed and the record matches the name. Then get everything in writing before you pay.";
     }
-    var card = document.createElement("div");
-    card.className = "vcard " + cls;
-    var h = document.createElement("h3"); h.textContent = title;
-    var p = document.createElement("p"); p.textContent = msg;
-    card.appendChild(h); card.appendChild(p);
-    vwrap.replaceChildren(card);
+    var label = document.createElement("p"); label.className = "assess-label"; label.textContent = "The assessment";
+    var lineWrap = document.createElement("div"); lineWrap.className = "verdict-line " + cls;
+    var h = document.createElement("p"); h.className = "vtitle"; h.textContent = title;
+    lineWrap.appendChild(h);
+    var body = document.createElement("p"); body.className = "vbody"; body.textContent = msg;
+    vwrap.replaceChildren(label, lineWrap, body);
   }
   boxes.forEach(function (b) { b.addEventListener("change", render); });
   render();
+
+  // --- Analyze for me (AI backend) ---
+  // Paste your Cloudflare Turnstile SITE key here (public; safe to commit).
+  var TURNSTILE_SITE_KEY = "PASTE_YOUR_TURNSTILE_SITE_KEY";
+  var tsToken = "";
+  window.onTurnstileLoad = function () {
+    if (!window.turnstile || TURNSTILE_SITE_KEY.indexOf("PASTE") === 0) return;
+    window.turnstile.render("#ts-box", {
+      sitekey: TURNSTILE_SITE_KEY, theme: "auto",
+      callback: function (t) { tsToken = t; }
+    });
+  };
+
+  var abtn = document.getElementById("analyze-btn");
+  var aout = document.getElementById("analyze-out");
+
+  function aMsg(text, cls) {
+    var label = document.createElement("p"); label.className = "assess-label"; label.textContent = "The assessment";
+    var line = document.createElement("div"); line.className = "verdict-line " + (cls || "");
+    var h = document.createElement("p"); h.className = "vtitle"; h.textContent = text;
+    line.appendChild(h);
+    aout.replaceChildren(label, line);
+  }
+
+  abtn.addEventListener("click", function () {
+    var text = document.getElementById("analyze-text").value.trim();
+    if (text.length < 3) { aMsg("Paste a message, or a name and state, first.", "caution"); return; }
+    var token = (window.turnstile && window.turnstile.getResponse) ? window.turnstile.getResponse() : tsToken;
+    if (!token) { aMsg("Please complete the verification checkbox first.", "caution"); return; }
+
+    abtn.disabled = true;
+    var orig = abtn.textContent; abtn.textContent = "Researching…";
+    aout.replaceChildren();
+
+    fetch("/api/analyze", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: text, token: token })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        abtn.disabled = false; abtn.textContent = orig;
+        if (window.turnstile && window.turnstile.reset) { window.turnstile.reset(); tsToken = ""; }
+        if (!res.ok) { aMsg(res.d && res.d.error ? res.d.error : "Something went wrong.", "caution"); return; }
+        var d = res.d;
+        var cls = d.verdict === "legit" ? "clear" : (d.verdict === "scam" ? "alarm" : "caution");
+        var titleMap = { legit: "Looks legitimate.", caution: "Proceed with caution.", scam: "Likely a scam." };
+        var label = document.createElement("p"); label.className = "assess-label";
+        label.textContent = "The assessment" + (d.confidence ? "  ·  " + d.confidence + " confidence" : "");
+        var line = document.createElement("div"); line.className = "verdict-line " + cls;
+        var h = document.createElement("p"); h.className = "vtitle"; h.textContent = titleMap[d.verdict] || "Assessment";
+        line.appendChild(h);
+        var frag = [label, line];
+        if (d.summary) { var body = document.createElement("p"); body.className = "vbody"; body.textContent = d.summary; frag.push(body); }
+        if (d.flags && d.flags.length) {
+          var ul = document.createElement("ul"); ul.className = "ai-flags";
+          d.flags.forEach(function (f) { var li = document.createElement("li"); li.textContent = f; ul.appendChild(li); });
+          frag.push(ul);
+        }
+        if (d.action) { var act = document.createElement("p"); act.className = "ai-note"; act.textContent = "Recommended: " + d.action; frag.push(act); }
+        aout.replaceChildren.apply(aout, frag);
+      })
+      .catch(function () { abtn.disabled = false; abtn.textContent = orig; aMsg("Network error. Try again.", "caution"); });
+  });
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
 </body>
 </html>
