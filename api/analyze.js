@@ -1,9 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 
-// Cost note: claude-opus-4-8 is ~$5 / $25 per million tokens (input / output).
-// For this bounded fraud-check task, claude-haiku-4-5 (~$1 / $5) is ~5x cheaper
-// and much faster. To switch, change the string below to "claude-haiku-4-5".
-const MODEL = "claude-opus-4-8";
+// claude-haiku-4-5 (~$1 / $5 per million tokens): fastest and cheapest, well
+// suited to this bounded fraud-check. Each check runs ~1-3 cents with web search.
+// For more nuance at higher cost, change the string to "claude-opus-4-8".
+const MODEL = "claude-haiku-4-5";
 
 const SYSTEM = `You are a fraud-screening assistant that judges whether a lawyer, law firm, "immigration consultant", or "notario" is legitimate or a scam. You assess legitimacy and hiring safety ONLY. You do not give legal or immigration-strategy advice.
 
@@ -92,12 +92,13 @@ export default async function handler(req, res) {
 
     let final = null;
     for (let i = 0; i < 5; i++) {
+      // Note: Haiku 4.5 does not support adaptive thinking or the effort
+      // parameter (4.6+ only). If you switch MODEL to Opus/Sonnet 4.6+, you can
+      // add: thinking: { type: "adaptive" }, output_config: { effort: "low" }.
       const resp = await client.messages.create({
         model: MODEL,
         max_tokens: 3000,
         system: SYSTEM,
-        thinking: { type: "adaptive" },
-        output_config: { effort: "low" },
         tools: [{ type: "web_search_20260209", name: "web_search", max_uses: 5 }],
         messages
       });
