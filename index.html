@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Is this lawyer legit? A free scam check</title>
+<meta name="description" content="A free, private checklist to help you tell a real, licensed lawyer from a notario or scam before you pay. Verifies licensure first. Not legal advice." />
+<meta property="og:title" content="Is this lawyer legit? A free scam check" />
+<meta property="og:description" content="Check a lawyer or immigration consultant against the same signals fraud investigators use, before you pay or sign anything." />
+<meta property="og:type" content="website" />
+<style>
+  :root {
+    --bg: #0f1720;
+    --panel: #16212e;
+    --panel-2: #1c2a3a;
+    --ink: #e8eef5;
+    --muted: #9fb0c3;
+    --line: #26374a;
+    --accent: #6ea8fe;
+    --ok: #35c46b;
+    --ok-bg: #103021;
+    --warn: #e8b339;
+    --warn-bg: #33280a;
+    --bad: #ff6b6b;
+    --bad-bg: #37151a;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f7fb; --panel: #ffffff; --panel-2: #f0f4f9; --ink: #12202f;
+      --muted: #556579; --line: #dce4ee; --accent: #1f6feb;
+      --ok: #12833f; --ok-bg: #e6f6ec; --warn: #9a6b00; --warn-bg: #fbf1d6;
+      --bad: #c0362c; --bad-bg: #fbe7e5;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55; font-size: 17px;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 24px 18px 80px; }
+  header h1 { font-size: 1.55rem; line-height: 1.2; margin: 8px 0 6px; letter-spacing: -0.01em; }
+  header p.sub { color: var(--muted); margin: 0 0 4px; }
+  .badge { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; margin: 18px 0; }
+  .panel h2 { font-size: 1.05rem; margin: 0 0 4px; display: flex; align-items: baseline; gap: 8px; }
+  .step { font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+  .panel p.note { color: var(--muted); font-size: 0.92rem; margin: 6px 0 14px; }
+  label.fld { display: block; font-size: 0.8rem; color: var(--muted); margin: 10px 0 4px; }
+  input, select {
+    width: 100%; padding: 11px 12px; font-size: 1rem; color: var(--ink);
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row > * { flex: 1 1 140px; }
+  a.btn, button.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--accent); color: #06101f; font-weight: 700; text-decoration: none;
+    padding: 12px 16px; border-radius: 10px; border: none; font-size: 0.98rem; cursor: pointer;
+    margin-top: 14px; width: 100%; }
+  a.btn.secondary, button.btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .checks { list-style: none; padding: 0; margin: 6px 0 0; }
+  .checks li { border-top: 1px solid var(--line); }
+  .checks li:first-child { border-top: none; }
+  .check {
+    display: flex; gap: 12px; align-items: flex-start; padding: 13px 2px; cursor: pointer; }
+  .check input { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 1px; accent-color: var(--bad); }
+  .check .txt { flex: 1; }
+  .check .txt b { display: block; font-weight: 600; }
+  .check .txt small { color: var(--muted); }
+  .tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+    padding: 2px 7px; border-radius: 6px; white-space: nowrap; margin-left: 6px; }
+  .tag.hard { color: var(--bad); background: var(--bad-bg); }
+  .tag.soft { color: var(--warn); background: var(--warn-bg); }
+  #verdict { position: sticky; bottom: 0; margin-top: 22px; }
+  .vcard { border-radius: var(--radius); padding: 16px 18px; border: 1px solid var(--line);
+    background: var(--panel); }
+  .vcard.ok { border-color: var(--ok); background: var(--ok-bg); }
+  .vcard.warn { border-color: var(--warn); background: var(--warn-bg); }
+  .vcard.bad { border-color: var(--bad); background: var(--bad-bg); }
+  .vcard h3 { margin: 0 0 4px; font-size: 1.12rem; }
+  .vcard p { margin: 4px 0 0; font-size: 0.95rem; }
+  .reslist { list-style: none; padding: 0; margin: 6px 0 0; }
+  .reslist li { padding: 9px 0; border-top: 1px solid var(--line); }
+  .reslist li:first-child { border-top: none; }
+  .reslist a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .reslist small { display: block; color: var(--muted); font-size: 0.84rem; }
+  footer { color: var(--muted); font-size: 0.82rem; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .disclaimer { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; font-size: 0.84rem; color: var(--muted); margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">Free &middot; Private &middot; Runs in your browser</span>
+    <h1>Is this lawyer legit?</h1>
+    <p class="sub">A quick check to tell a real, licensed attorney from a notario or scam, before you pay or sign anything.</p>
+  </header>
+
+  <section class="panel">
+    <h2><span class="step">STEP 1</span> Verify the license first</h2>
+    <p class="note">A legitimate lawyer is one you can look up by name and bar number. This is the single most important check. Get the individual attorney's full name and the state they practice in, then confirm the record matches.</p>
+    <div class="row">
+      <div>
+        <label class="fld" for="aname">Attorney's full name</label>
+        <input id="aname" type="text" placeholder="e.g. Jane A. Smith" autocomplete="off" />
+      </div>
+      <div>
+        <label class="fld" for="astate">State they practice in</label>
+        <select id="astate">
+          <option value="">Select a state…</option>
+        </select>
+      </div>
+    </div>
+    <a class="btn" id="barbtn" href="https://www.americanbar.org/groups/legal_services/flh-home/flh-bar-directories-and-lawyer-finders/" target="_blank" rel="noopener">Open the official bar directory &rarr;</a>
+    <div class="disclaimer">On the bar site, search the name and confirm: the license is <b>active / in good standing</b>, and the <b>name on the record matches</b> the person contacting you. If a bar number they gave you belongs to a <b>different person</b>, that is impersonation. Stop there.</div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="step">STEP 2</span> Check for red flags</h2>
+    <p class="note">Tick anything that is true of the lawyer or firm contacting you. Red tags are dealbreakers on their own.</p>
+    <ul class="checks" id="checks"></ul>
+  </section>
+
+  <div id="verdict"></div>
+
+  <section class="panel">
+    <h2><span class="step">STEP 3</span> Verify and report with these</h2>
+    <ul class="reslist">
+      <li><a href="https://www.americanbar.org/groups/legal_services/flh-home/flh-bar-directories-and-lawyer-finders/" target="_blank" rel="noopener">Official state bar directories (ABA)</a><small>The authoritative license lookup for every state. Start here.</small></li>
+      <li><a href="https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/find-legal-services" target="_blank" rel="noopener">USCIS: Find Legal Services</a><small>Who may legally represent you in immigration, and how to avoid notario fraud.</small></li>
+      <li><a href="https://www.justice.gov/eoir/recognition-and-accreditation-program" target="_blank" rel="noopener">DOJ EOIR: Recognized orgs &amp; accredited reps</a><small>The only non-attorneys allowed to represent you in immigration.</small></li>
+      <li><a href="https://www.ailalawyer.com/" target="_blank" rel="noopener">AILA member directory</a><small>Supporting signal for immigration attorneys. Not proof of licensure on its own.</small></li>
+      <li><a href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener">Report fraud to the FTC</a><small>Plus your state attorney general and the state bar if someone is impersonating a lawyer.</small></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><b>This is a safety screen, not legal advice.</b> It does not create an attorney-client relationship and is not a substitute for consulting a licensed attorney. Always confirm licensure yourself in the official state bar directory before hiring anyone. Nothing you type here is sent anywhere; the check runs entirely in your browser.</p>
+  </footer>
+</div>
+
+<script>
+  // US states + DC. Each links to the official bar directory; a few have confirmed direct lookups.
+  var STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
+  // Direct, confirmed deep links. Others fall back to the ABA aggregator (always current).
+  var DIRECT = {
+    "California": "https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch",
+    "New York": "https://iapps.courts.state.ny.us/attorneyservices/search",
+    "New Jersey": "https://portal.njcourts.gov/webcsp/webportal/AttorneySearch.faces",
+    "Texas": "https://www.texasbar.com/AM/Template.cfm?Section=Find_A_Lawyer",
+    "Florida": "https://www.floridabar.org/directories/find-mbr/"
+  };
+  var ABA = "https://www.americanbar.org/groups/legal_services/flh-home/flh-bar-directories-and-lawyer-finders/";
+
+  var sel = document.getElementById("astate");
+  STATES.forEach(function (s) {
+    var o = document.createElement("option"); o.value = s; o.textContent = s; sel.appendChild(o);
+  });
+  var barbtn = document.getElementById("barbtn");
+  sel.addEventListener("change", function () {
+    var s = sel.value;
+    if (DIRECT[s]) { barbtn.href = DIRECT[s]; barbtn.textContent = "Open the " + s + " bar lookup →"; }
+    else { barbtn.href = ABA; barbtn.textContent = s ? "Find the " + s + " bar directory →" : "Open the official bar directory →"; }
+  });
+
+  // Checks. hard = dealbreaker on its own. soft = accumulates toward caution.
+  var CHECKS = [
+    { id: "guarantee", hard: true, t: "Promises a guaranteed outcome", d: "“Guaranteed” green card, visa, or win, or “money back if denied.” No real lawyer can guarantee a government decision." },
+    { id: "notario", hard: true, t: "Calls themselves a “notario” or “consultant” giving legal advice", d: "Only a licensed attorney or a DOJ-accredited rep may represent you in immigration. “Notario” or “consultant” is not a law license." },
+    { id: "mismatch", hard: true, t: "Won’t give a name / bar number, or it names someone else", d: "If the bar number belongs to a different person, that is impersonation. No name at all means you cannot verify anything." },
+    { id: "irrev", hard: true, t: "Wants full payment upfront by Zelle, Venmo, cash, gift card, or crypto", d: "These are irreversible with no recourse. Real firms take traceable payment and often stage fees." },
+    { id: "nocontract", hard: false, t: "No written engagement or retainer letter", d: "“No contract, you have my word” removes your only paper trail." },
+    { id: "pressure", hard: false, t: "Manufactured urgency or pressure", d: "“Spots are limited this month.” Immigration filings have no spots. Pressure exists to stop you checking." },
+    { id: "footprint", hard: false, t: "No real address, reviews, or a look-alike website", d: "A keyword-stuffed, hyphenated domain impersonating officialdom, or no footprint despite claiming “thousands of cases.”" }
+  ];
+
+  var list = document.getElementById("checks");
+  CHECKS.forEach(function (c) {
+    var li = document.createElement("li");
+    var lab = document.createElement("label"); lab.className = "check";
+
+    var box = document.createElement("input");
+    box.type = "checkbox";
+    box.setAttribute("data-hard", c.hard ? "true" : "false");
+
+    var txt = document.createElement("span"); txt.className = "txt";
+    var b = document.createElement("b");
+    b.appendChild(document.createTextNode(c.t + " "));
+    var tag = document.createElement("span");
+    tag.className = "tag " + (c.hard ? "hard" : "soft");
+    tag.textContent = c.hard ? "dealbreaker" : "warning";
+    b.appendChild(tag);
+    var small = document.createElement("small");
+    small.textContent = c.d;
+    txt.appendChild(b); txt.appendChild(small);
+
+    lab.appendChild(box); lab.appendChild(txt);
+    li.appendChild(lab); list.appendChild(li);
+  });
+
+  var boxes = Array.prototype.slice.call(list.querySelectorAll("input"));
+  var vwrap = document.getElementById("verdict");
+
+  function render() {
+    var hard = 0, soft = 0;
+    boxes.forEach(function (b) {
+      if (b.checked) { (b.getAttribute("data-hard") === "true") ? hard++ : soft++; }
+    });
+    var cls, title, msg;
+    if (hard > 0) {
+      cls = "bad";
+      title = "⛔ Likely a scam or unauthorized practice";
+      msg = "You flagged " + hard + " dealbreaker" + (hard > 1 ? "s" : "") + ". Do not pay and do not send documents or personal information. If you already sent money by Zelle, cash app, or crypto, contact your bank now and treat it as likely unrecoverable. Report it using the links below.";
+    } else if (soft > 0) {
+      cls = "warn";
+      title = "⚠️ Caution: verify before you pay";
+      msg = "No outright dealbreakers, but " + soft + " warning sign" + (soft > 1 ? "s" : "") + ". Confirm the license in Step 1, get a written engagement letter and fee schedule, and consider a second opinion before paying anything.";
+    } else {
+      cls = "ok";
+      title = "✅ No red flags ticked";
+      msg = "Nothing alarming here, but this only counts if you completed Step 1: confirm the attorney is actively licensed and the bar record matches their name. Then get everything in writing before you pay.";
+    }
+    var card = document.createElement("div");
+    card.className = "vcard " + cls;
+    var h = document.createElement("h3"); h.textContent = title;
+    var p = document.createElement("p"); p.textContent = msg;
+    card.appendChild(h); card.appendChild(p);
+    vwrap.replaceChildren(card);
+  }
+  boxes.forEach(function (b) { b.addEventListener("change", render); });
+  render();
+</script>
+</body>
+</html>
