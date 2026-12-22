@@ -100,7 +100,7 @@
   <section>
     <h2>One file, no build step</h2>
     <p>The whole page is a single <code>index.html</code>. The styles and the script sit inside it. There is no framework, no bundler and no build step, so the file in the repository is the file the browser gets.</p>
-    <p>The script is plain JavaScript with no libraries. Every piece of text it adds to the page goes in through <code>textContent</code> and <code>createElement</code>, never as raw HTML.</p>
+    <p>The page script is plain JavaScript with no libraries. The only outside script is the Cloudflare Turnstile widget. Every piece of text it adds to the page goes in through <code>textContent</code> and <code>createElement</code>, never as raw HTML.</p>
     <p>Vercel hosts the page. The source is public under the MIT license at <a href="https://github.com/swapniltamse/lawyer-check">github.com/swapniltamse/lawyer-check</a>.</p>
   </section>
 
@@ -130,7 +130,7 @@
       <li>It rejects input shorter than 3 characters or longer than 6,000.</li>
       <li>It verifies a Cloudflare Turnstile token, so a script cannot call it freely.</li>
       <li>It allows 20 checks an hour for each network address. The count lives in the memory of one running instance, so it is a best effort and not a hard limit. Turnstile is the main guard.</li>
-      <li>It sends the text to a Claude model (Haiku 4.5) with a web search tool capped at five searches, and with instructions to judge legitimacy only and never to invent a bar record.</li>
+      <li>It sends the text to a Claude model (Haiku 4.5) with a web search tool capped at five searches for each model call, and with instructions to judge legitimacy only and never to invent a bar record.</li>
       <li>It expects a small JSON answer: a verdict, a confidence level, a summary, a list of flags and one next step. If the answer cannot be read, it falls back to "caution" and tells the visitor to check the bar directory.</li>
     </ul>
     <p>The function has a 60 second time limit. It does not write the text to a database or a log of its own.</p>
@@ -140,12 +140,12 @@
     <h2>Design and type</h2>
     <p>The page is set like a printed notice: one 660 pixel column, a warm paper background, dark ink, and a single deep red accent for the section numerals, link underlines, checked boxes and focus states. A faint grain sits over the background at about 3.5 percent opacity so the surface is not flat. A dark version follows the device setting.</p>
     <p>Two typefaces do all the work, both served by Google Fonts. Fraunces sets the headline, the checklist items, the resource links and the result. Newsreader sets the body text, labels and buttons. Both are serifs with optical sizes, so the large headline and the small notes each get a cut drawn for that size.</p>
-    <p>Form fields are a single underline with no box and no rounded corners. Sections are divided by thin rules, not cards. Green, amber and red appear only on the result and on the "dealbreaker" and "warning" labels, and each always says the same thing in words.</p>
+    <p>The name and state fields are a single underline with no box. The paste box has a thin border. Nothing has rounded corners. Sections are divided by thin rules, not cards. Green, amber and red appear only on the result and on the "dealbreaker" and "warning" labels, and each always says the same thing in words.</p>
   </section>
 
   <section>
     <h2>Motion</h2>
-    <p>There is one entrance animation. The header and the first two sections rise 10 pixels and fade in over 0.7 seconds, each starting a little after the one before. The checkbox fills in 0.15 seconds, and the arrow on the main button shifts 3 pixels on hover. Nothing else moves.</p>
+    <p>There is one entrance animation. The header and the first two sections rise 10 pixels and fade in over 0.7 seconds, each starting a little after the one before. The checkbox fills in 0.15 seconds, and the arrow on the main button shifts 3 pixels on hover. The main button dips 1 pixel when pressed, and links and fields change colour over a fraction of a second. Nothing else moves.</p>
     <p>With the reduced motion setting on, the entrance and the transitions are switched off and the content is visible at once.</p>
   </section>
 
