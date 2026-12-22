@@ -1,0 +1,27 @@
+# Before You Pay a Lawyer
+
+> A free, single-page fraud check that helps a person tell a licensed attorney from a notario or a scam before paying money or handing over documents. It is a safety screen, not legal advice.
+
+Site: https://lawyercheck.swapniltamse.com/
+Source code (MIT license): https://github.com/swapniltamse/lawyer-check
+
+## What the page does
+
+- Step I, verify the license first. The visitor enters the attorney's name, picks a state, and opens the official bar directory. California, New York, New Jersey, Texas and Florida link straight to the state lookup. Every other state links to the American Bar Association list of bar directories.
+- Step II, weigh the warning signs. A checklist of seven signs. Four are dealbreakers: a guaranteed outcome, a "notario" or "consultant" giving legal advice, no name and bar number (or a bar number that belongs to someone else), and full payment upfront by Zelle, Venmo, cash, gift card or crypto. Three are warnings: no written engagement letter, manufactured urgency, and no real address, reviews or a look-alike website.
+- The assessment. Any dealbreaker gives "Likely a scam". Warnings alone give "Proceed with caution". Nothing marked gives "Nothing alarming here", which only holds once the license is confirmed in step I.
+- Step III, verify and report. Links to official sources.
+
+## Official sources the page links to
+
+- State bar directories (American Bar Association list): https://www.americanbar.org/groups/legal_services/flh-home/flh-bar-directories-and-lawyer-finders/
+- USCIS, Find Legal Services: https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/find-legal-services
+- DOJ EOIR, Recognition and Accreditation Program: https://www.justice.gov/eoir/recognition-and-accreditation-program
+- AILA member directory: https://www.ailalawyer.com/
+- FTC fraud reporting: https://reportfraud.ftc.gov/
+
+## Limits
+
+- The page does not confirm a license itself. The visitor confirms it in the official state bar directory.
+- It creates no attorney-client relationship and does not replace a licensed attorney.
+- The checklist and the assessment run in the visitor's browser.

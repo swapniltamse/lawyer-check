@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How Before You Pay a Lawyer is built</title>
+<meta name="description" content="How the lawyer fraud check is built: one HTML file, a checklist that runs in the browser, one small server function, and the design and type decisions behind it." />
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f3eee3;
+    --paper-2: #ece4d4;
+    --ink: #22201b;
+    --ink-soft: #5f5749;
+    --rule: #d6cbb4;
+    --rule-strong: #b9ac90;
+    --accent: #7c2d2d;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Newsreader", Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #17150f;
+      --paper-2: #1f1c15;
+      --ink: #ece3d1;
+      --ink-soft: #a89d87;
+      --rule: #363023;
+      --rule-strong: #4a4130;
+      --accent: #cd7c66;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 19px;
+    line-height: 1.6;
+    font-optical-sizing: auto;
+  }
+  .wrap { max-width: 660px; margin: 0 auto; padding: 40px 24px 96px; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(2.2rem, 7vw, 3.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  .deck { font-size: 1.16rem; color: var(--ink-soft); margin: 0; text-wrap: pretty; }
+  .rule-major { height: 2px; background: var(--ink); border: 0; margin: 32px 0 0; opacity: 0.85; }
+  section { padding: 32px 0; border-bottom: 1px solid var(--rule); }
+  h2 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+    text-wrap: balance;
+  }
+  p, li { text-wrap: pretty; }
+  p { margin: 0 0 16px; }
+  section p:last-child, section ul:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 16px; padding-left: 1.2em; }
+  li { margin-bottom: 8px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82em;
+    background: var(--paper-2);
+    padding: 1px 5px;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    transition: color 0.15s;
+  }
+  @media (hover: hover) { a:hover { color: var(--accent); } }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  footer { margin-top: 32px; color: var(--ink-soft); font-size: 0.94rem; }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>How this page is built</h1>
+    <p class="deck">Before You Pay a Lawyer is one HTML file with a checklist that runs in the browser, plus one small server function. These are the build, the trade-offs, and the design choices.</p>
+    <hr class="rule-major" />
+  </header>
+
+  <section>
+    <h2>One file, no build step</h2>
+    <p>The whole page is a single <code>index.html</code>. The styles and the script sit inside it. There is no framework, no bundler and no build step, so the file in the repository is the file the browser gets.</p>
+    <p>The script is plain JavaScript with no libraries. Every piece of text it adds to the page goes in through <code>textContent</code> and <code>createElement</code>, never as raw HTML.</p>
+    <p>Vercel hosts the page. The source is public under the MIT license at <a href="https://github.com/swapniltamse/lawyer-check">github.com/swapniltamse/lawyer-check</a>.</p>
+  </section>
+
+  <section>
+    <h2>The license comes first</h2>
+    <p>Step one sends the visitor to an official bar directory, because a license lookup settles most cases. The page does not look anyone up itself. It opens the right directory and says what to confirm there.</p>
+    <p>Five states have a direct link to their own attorney search: California, New York, New Jersey, Texas and Florida. Every other state opens the American Bar Association list of bar directories. The trade-off is one more click for those states, in return for a short list of links that is easy to keep correct.</p>
+  </section>
+
+  <section>
+    <h2>How the assessment is decided</h2>
+    <p>The checklist has seven warning signs. Four are marked as dealbreakers and three as warnings. The rule is short:</p>
+    <ul>
+      <li>One or more dealbreakers gives "Likely a scam".</li>
+      <li>Warnings with no dealbreaker give "Proceed with caution".</li>
+      <li>Nothing marked gives "Nothing alarming here", with a reminder that this only holds once the license is confirmed.</li>
+    </ul>
+    <p>There is no score and no weighting. A person under pressure should be able to see why the page said what it said. The limit is that the result is only as good as the answers. The page cannot know whether a box was left empty by mistake.</p>
+    <p>The checklist and its result are worked out in the browser. No request is made when a box is ticked.</p>
+  </section>
+
+  <section>
+    <h2>The server function</h2>
+    <p>The repository also holds one serverless function, <code>api/analyze.js</code>, behind the "Analyze this for me" box. It is the only part that sends what a visitor types to a server. As of this writing the verification widget it depends on is not configured on the page, so the box does not run a check yet.</p>
+    <p>When it runs, the function works in this order:</p>
+    <ul>
+      <li>It rejects input shorter than 3 characters or longer than 6,000.</li>
+      <li>It verifies a Cloudflare Turnstile token, so a script cannot call it freely.</li>
+      <li>It allows 20 checks an hour for each network address. The count lives in the memory of one running instance, so it is a best effort and not a hard limit. Turnstile is the main guard.</li>
+      <li>It sends the text to a Claude model (Haiku 4.5) with a web search tool capped at five searches, and with instructions to judge legitimacy only and never to invent a bar record.</li>
+      <li>It expects a small JSON answer: a verdict, a confidence level, a summary, a list of flags and one next step. If the answer cannot be read, it falls back to "caution" and tells the visitor to check the bar directory.</li>
+    </ul>
+    <p>The function has a 60 second time limit. It does not write the text to a database or a log of its own.</p>
+  </section>
+
+  <section>
+    <h2>Design and type</h2>
+    <p>The page is set like a printed notice: one 660 pixel column, a warm paper background, dark ink, and a single deep red accent for the section numerals, link underlines, checked boxes and focus states. A faint grain sits over the background at about 3.5 percent opacity so the surface is not flat. A dark version follows the device setting.</p>
+    <p>Two typefaces do all the work, both served by Google Fonts. Fraunces sets the headline, the checklist items, the resource links and the result. Newsreader sets the body text, labels and buttons. Both are serifs with optical sizes, so the large headline and the small notes each get a cut drawn for that size.</p>
+    <p>Form fields are a single underline with no box and no rounded corners. Sections are divided by thin rules, not cards. Green, amber and red appear only on the result and on the "dealbreaker" and "warning" labels, and each always says the same thing in words.</p>
+  </section>
+
+  <section>
+    <h2>Motion</h2>
+    <p>There is one entrance animation. The header and the first two sections rise 10 pixels and fade in over 0.7 seconds, each starting a little after the one before. The checkbox fills in 0.15 seconds, and the arrow on the main button shifts 3 pixels on hover. Nothing else moves.</p>
+    <p>With the reduced motion setting on, the entrance and the transitions are switched off and the content is visible at once.</p>
+  </section>
+
+  <section>
+    <h2>What is measured</h2>
+    <p>The page loads Vercel Web Analytics, which counts page views without cookies. There are no accounts and no sign-in.</p>
+  </section>
+
+  <footer>
+    <p><a href="/">Back to the fraud check</a></p>
+  </footer>
+</div>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
