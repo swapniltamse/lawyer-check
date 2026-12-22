@@ -12,7 +12,7 @@ It is the browser-facing companion to the [verify-attorney](https://github.com/s
 
 ## Privacy
 
-Everything runs client-side. Nothing you type is sent anywhere. There is no backend, no analytics, no cookies.
+The license step and the checklist run client-side, and nothing you tick is sent anywhere. The optional "Analyze this for me" box sends the pasted text to one serverless function (`api/analyze.js`). The page loads Vercel Web Analytics, which counts page views without cookies.
 
 ## Not legal advice
 
